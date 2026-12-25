@@ -63,7 +63,6 @@ body{font-family:Mulish,system-ui,sans-serif;-webkit-tap-highlight-color:transpa
   background:rgba(4,16,13,.6);color:#f3dca4;font:600 13px/1 Mulish,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .8s}
 #ponovo.vidljiv{opacity:1;visibility:visible}
 .reset *{transition:none!important}
-@media(prefers-reduced-motion:reduce){.sjaj,#hint,.pise .zvezda{animation:none}}
 </style>
 </head>
 <body>
@@ -72,6 +71,7 @@ body{font-family:Mulish,system-ui,sans-serif;-webkit-tap-highlight-color:transpa
 <div id="scena" role="button" tabindex="0" aria-label="Open the card">
   <div class="kadar">
     <video id="video" src="otvaranje.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+    <img id="rez" alt="" style="display:none">
     <img id="kraj" src="otvorena.jpg" alt="">
     <img id="slika" src="zatvorena.jpg" alt="A closed emerald greeting card with a gold star">
   </div>
@@ -107,7 +107,6 @@ body{font-family:Mulish,system-ui,sans-serif;-webkit-tap-highlight-color:transpa
   const NATPIS = 5.6;            // sekunda snimka kad krece natpis
   const $ = (s) => document.querySelector(s), P = new URLSearchParams(location.search);
   const sc = $("#scena"), v = $("#video"), pon = $("#ponovo"), cv = $("#prah"), cx = cv.getContext("2d");
-  const mirno = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W, H, R, cest = [], t0 = 0, nalet = 0, krug = 0;
   function raspored() {
     W = innerWidth; H = innerHeight;
@@ -137,20 +136,30 @@ body{font-family:Mulish,system-ui,sans-serif;-webkit-tap-highlight-color:transpa
     requestAnimationFrame(crtaj);
   }
   function pisi() { if (sc.classList.contains("pise")) return; sc.classList.add("pise"); const k = krug; setTimeout(() => k === krug && pon.classList.add("vidljiv"), 4200); }
+  // rezerva: telefon odbija video (stednja baterije, stari dekoder) -> isto otvaranje kao animirana slika
+  async function slicice(k) {
+    try {
+      const b = await (await fetch("otvaranje.webp")).blob(); if (k !== krug || sc.classList.contains("krenulo")) return;
+      v.pause(); const im = $("#rez"); im.src = URL.createObjectURL(b); await im.decode(); if (k !== krug) return;
+      im.style.display = "block"; sc.classList.add("krenulo");
+      setTimeout(() => k === krug && (nalet = 2600), 2600); setTimeout(() => k === krug && pisi(), NATPIS * 1000);
+      setTimeout(() => k === krug && sc.classList.add("gotovo"), 8300);
+    } catch { if (k === krug) bezVidea(); }
+  }
   function bezVidea() { sc.classList.add("krenulo", "bez-videa"); setTimeout(pisi, 600); }
   async function otvori() {
     if (sc.classList.contains("otvorena")) return;
     sc.classList.add("otvorena"); sc.removeAttribute("role"); sc.blur();
-    if (mirno || P.has("otvoreno")) return bezVidea();
+    if (P.has("otvoreno")) return bezVidea();
     const k = krug;
-    setTimeout(() => { if (k === krug && v.currentTime < .05) bezVidea(); }, 9000);   // spora mreza: ipak pokazi cestitku
-    try { v.currentTime = 0; await v.play(); } catch { return bezVidea(); }
+    setTimeout(() => { if (k === krug && v.currentTime < .05) slicice(k); }, 5000);   // spora mreza: ipak pokazi cestitku
+    try { v.currentTime = 0; if (P.has("bezvidea")) throw 0; await v.play(); } catch { return slicice(k); }
     setTimeout(() => (nalet = 2600), 2600);
-    const prati = () => { if (k !== krug) return; if (v.currentTime > .03) sc.classList.add("krenulo"); if (v.currentTime >= NATPIS || v.ended) pisi(); if (v.ended) return sc.classList.add("gotovo"); requestAnimationFrame(prati); };
+    const prati = () => { if (k !== krug || $("#rez").style.display === "block") return; if (v.currentTime > .03) sc.classList.add("krenulo"); if (v.currentTime >= NATPIS || v.ended) pisi(); if (v.ended) return sc.classList.add("gotovo"); requestAnimationFrame(prati); };
     prati();
   }
   pon.addEventListener("click", () => {
-    krug++; pon.classList.remove("vidljiv"); v.pause(); v.currentTime = 0;
+    krug++; pon.classList.remove("vidljiv"); v.pause(); v.currentTime = 0; $("#rez").style.display = "none";
     sc.classList.add("reset"); sc.classList.remove("otvorena", "krenulo", "pise", "bez-videa", "gotovo"); void sc.offsetWidth; sc.classList.remove("reset");
     sc.setAttribute("role", "button"); setTimeout(otvori, 700);
   });
