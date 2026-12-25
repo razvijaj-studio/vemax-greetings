@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Season's Greetings | Vemax Pharma</title>
+<meta name="description" content="A holiday card from Vemax Pharma. Tap to open.">
+<meta name="theme-color" content="#0e1a2b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Season's Greetings from Vemax Pharma">
+<meta property="og:description" content="A little card for you. Tap to open.">
+<meta property="og:image" content="https://razvijaj-studio.github.io/vemax-greetings/red/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="ilustracija.jpg" as="image">
+<link rel="preload" href="greatvibes.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"GV";src:url(greatvibes.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Mulish";src:url(mulish.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--zlato:#c9a24f;--zlato2:#ecd08a;--noc:#0e1a2b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--noc);overscroll-behavior:none}
+body{font-family:Mulish,system-ui,sans-serif;color:#f4ead6;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  background:radial-gradient(120% 85% at 50% 0%,#263c5e 0%,#16253d 46%,#0a1322 100%)}
+.bokeh{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,206,120,.30),rgba(255,206,120,0) 70%);animation:lebdi 16s ease-in-out infinite alternate}
+@keyframes lebdi{to{transform:translate(3vw,-5vh) scale(1.18)}}
+#sneg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+main{cursor:pointer;position:fixed;inset:0;display:grid;place-items:center;z-index:5}
+.okvir{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,4.5svh,44px)}
+
+/* koverat */
+#koverat{position:relative;width:min(88vw,560px,calc(56svh*1.42));aspect-ratio:1.42;cursor:pointer;perspective:1600px;outline:none;
+  animation:plovi 4.6s ease-in-out infinite}
+#koverat.otvara{animation:none;cursor:default}
+#koverat:focus-visible .pecat{outline:2px solid var(--zlato2);outline-offset:6px}
+@keyframes plovi{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-9px) rotate(.5deg)}}
+.sloj{position:absolute;inset:0}
+.postava{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M23 15.5l1.7 5.8 5.8 1.7-5.8 1.7-1.7 5.8-1.7-5.8-5.8-1.7 5.8-1.7z' fill='%23c9a24f' fill-opacity='.55'/%3E%3Ccircle cx='3' cy='3' r='1.2' fill='%23c9a24f' fill-opacity='.4'/%3E%3C/svg%3E"),
+  linear-gradient(160deg,#f7efdd,#eadbbd)}
+.zadnja{z-index:1;border-radius:7px;box-shadow:0 34px 70px rgba(0,0,0,.5),0 10px 22px rgba(0,0,0,.35)}
+.dzep{z-index:3;pointer-events:none}
+.dzep .s{position:absolute;inset:0}
+.papir{background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dzep .lev,.dzep .des,.dzep .dno{border-radius:7px}
+.dzep .lev{clip-path:polygon(0 0,52% 52%,0 100%);background:linear-gradient(100deg,#bb1f27 0%,#a2161d 70%)}
+.dzep .des{clip-path:polygon(100% 0,48% 52%,100% 100%);background:linear-gradient(260deg,#bb1f27 0%,#a2161d 70%)}
+.dzep .dno{clip-path:polygon(0 100%,50% 44%,100% 100%);background:linear-gradient(0deg,#8c1118 0%,#a8171f 100%)}
+.dzep .zrno{position:absolute;inset:0;clip-path:polygon(0 0,47.2% 47.2%,50% 44%,52.8% 47.2%,100% 0,100% 100%,0 100%);border-radius:7px}
+.ivice{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#preklop{z-index:4;transform-origin:50% 0;transform-style:preserve-3d;pointer-events:none}
+.lice{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 56%);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7px 7px 0 0}
+.spolja{background:linear-gradient(180deg,#be2029 0%,#a8171f 55%,#94131a 100%)}
+.unutra{transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,50% 44%);border-radius:0 0 7px 7px}
+.senka-preklopa{z-index:3;pointer-events:none}
+.pecat{position:absolute;left:50%;top:56%;width:21%;aspect-ratio:1;translate:-50% -50%;z-index:5;border-radius:49% 51% 52% 48%/51% 48% 52% 49%;
+  background:radial-gradient(circle at 36% 30%,#f8e7b0 0%,#ddb964 26%,#b98a3b 56%,#7d591d 100%);
+  box-shadow:0 7px 16px rgba(0,0,0,.42),inset 0 0 0 3px rgba(255,240,200,.22),inset 0 -7px 12px rgba(70,42,8,.5),inset 0 6px 10px rgba(255,250,225,.4);
+  animation:sija 2.8s ease-in-out infinite}
+@keyframes sija{50%{box-shadow:0 7px 16px rgba(0,0,0,.42),0 0 26px rgba(255,214,130,.55),inset 0 0 0 3px rgba(255,240,200,.22),inset 0 -7px 12px rgba(70,42,8,.5),inset 0 6px 10px rgba(255,250,225,.4)}}
+.pecat::before{content:"";position:absolute;inset:13%;border-radius:50%;border:2px solid rgba(105,70,18,.42);
+  box-shadow:inset 0 1px 0 rgba(255,245,210,.5),0 1px 0 rgba(255,245,210,.45)}
+.x-omot{position:absolute;inset:27%;filter:drop-shadow(0 1.5px 0 rgba(255,242,205,.65)) drop-shadow(0 -1px 0 rgba(60,38,6,.5))}
+.x{position:absolute;inset:0;background:linear-gradient(150deg,#8f6a25,#5c4011);
+  -webkit-mask:url(x.png) center/contain no-repeat;mask:url(x.png) center/contain no-repeat}
+.iskra{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#fff6d8 0,#f1cf7a 45%,rgba(241,207,122,0) 72%);z-index:6;pointer-events:none}
+#hint{font-size:clamp(11px,1.55svh,14px);letter-spacing:.34em;text-transform:uppercase;font-weight:600;color:rgba(244,234,214,.8);
+  animation:puls 2.4s ease-in-out infinite;text-indent:.34em;user-select:none}
+@keyframes puls{50%{opacity:.45}}
+@media (hover:hover){.t-dodir{display:none}}
+@media (hover:none){.t-klik{display:none}}
+
+/* čestitka */
+#karta{position:absolute;left:50%;top:7%;height:86%;aspect-ratio:9/16;translate:-50% 0;z-index:2;border-radius:8px;overflow:hidden;
+  container-type:inline-size;background:#f3ecdf;box-shadow:0 8px 26px rgba(0,0,0,.35);will-change:transform}
+#pozornica{position:fixed;inset:0;z-index:20;pointer-events:none}
+#karta.napolju{position:fixed;translate:none;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 12px 28px rgba(0,0,0,.35);pointer-events:auto}
+.slika{position:absolute;inset:0;transform-origin:50% 72%;transition:transform 24s cubic-bezier(.2,.6,.3,1)}
+.slika img{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.sjaji{position:absolute;inset:0;pointer-events:none}
+.sjaji i{position:absolute;aspect-ratio:1;translate:-50% -50%;border-radius:50%;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(circle,rgba(255,251,230,.95) 0,rgba(255,218,135,.55) 28%,rgba(255,200,100,0) 70%);
+  animation:treperi 2s ease-in-out infinite alternate}
+.sjaji i.veliko{animation-name:disi;background:radial-gradient(circle,rgba(255,250,225,.9) 0,rgba(255,214,125,.45) 30%,rgba(255,200,100,0) 70%)}
+@keyframes treperi{from{opacity:.05;transform:scale(.6)}to{opacity:.85;transform:scale(1.1)}}
+@keyframes disi{from{opacity:.25;transform:scale(.85)}to{opacity:.75;transform:scale(1.12)}}
+.poruka{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.poruka .logo,.poruka .amp{opacity:0}
+.poruka .ukras{opacity:0;transform:scaleX(.15);transform-box:fill-box;transform-origin:center}
+.pero{transform:translateX(0)}
+.pise .slika{transform:scale(1.045)}
+.pise .poruka .logo{opacity:1;transition:opacity .8s ease 0s}
+.pise .poruka .u1{opacity:1;transform:none;transition:opacity .5s ease .25s,transform .9s cubic-bezier(.3,.7,.2,1) .25s}
+.pise .pero.p1{transform:translateX(1300px);transition:transform 1.35s cubic-bezier(.45,.05,.4,1) .45s}
+.pise .poruka .amp{opacity:1;transition:opacity .7s ease 1.55s}
+.pise .pero.p2{transform:translateX(1300px);transition:transform 1.4s cubic-bezier(.45,.05,.4,1) 1.85s}
+.pise .poruka .u2{opacity:1;transform:none;transition:opacity .5s ease 3.05s,transform .9s cubic-bezier(.3,.7,.2,1) 3.05s}
+.bez-anim,.bez-anim *{transition:none!important}
+
+#ponovo{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;z-index:40;display:flex;align-items:center;gap:8px;
+  padding:9px 16px 9px 13px;border-radius:999px;border:1px solid rgba(236,208,138,.45);background:rgba(12,22,38,.55);color:var(--zlato2);
+  font:600 12.5px/1 Mulish,system-ui,sans-serif;letter-spacing:.09em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s ease;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#ponovo.vidljiv{opacity:1;pointer-events:auto}
+#ponovo svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="bokeh" aria-hidden="true"></div>
+<canvas id="sneg" aria-hidden="true"></canvas>
+<main>
+  <div class="okvir">
+    <div id="koverat" role="button" tabindex="0" aria-label="Open the card">
+      <div class="sloj zadnja postava"></div>
+      <div id="karta">
+        <div class="slika">
+          <img src="ilustracija.jpg" alt="A snowy Christmas market with a tall decorated tree" draggable="false">
+          <div class="sjaji"></div>
+        </div>
+        <svg class="poruka" viewBox="0 0 1080 1920" role="img" aria-label="Merry Christmas and Happy New Year">
+          <defs>
+            <linearGradient id="pg" x1="0" x2="1" y1="0" y2="0">
+              <stop offset=".44" stop-color="#fff"/><stop offset=".56" stop-color="#000"/>
+            </linearGradient>
+            <linearGradient id="zl" x1="0" x2="1">
+              <stop offset="0" stop-color="#b8893a" stop-opacity="1"/><stop offset=".25" stop-color="#b8893a" stop-opacity=".67"/>
+              <stop offset=".5" stop-color="#b8893a" stop-opacity=".38"/><stop offset=".75" stop-color="#b8893a" stop-opacity=".14"/>
+              <stop offset="1" stop-color="#b8893a" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="zd" x1="1" x2="0"><stop offset="0" stop-color="#b8893a" stop-opacity="1"/><stop offset=".25" stop-color="#b8893a" stop-opacity=".67"/><stop offset=".5" stop-color="#b8893a" stop-opacity=".38"/><stop offset=".75" stop-color="#b8893a" stop-opacity=".14"/><stop offset="1" stop-color="#b8893a" stop-opacity="0"/></linearGradient>
+            <mask id="m1" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+              <rect class="pero p1" x="-1400" y="330" width="2600" height="210" fill="url(#pg)"/>
+            </mask>
+            <mask id="m2" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+              <rect class="pero p2" x="-1400" y="570" width="2600" height="225" fill="url(#pg)"/>
+            </mask>
+            <path id="zv" d="M0 -1 L.28 -.28 1 0 .28 .28 0 1 -.28 .28 -1 0 -.28 -.28Z"/>
+          </defs>
+          <image class="logo" href="logo.png" x="360" y="150" width="360" height="108.36"/>
+          <g class="ukras u1"><rect x="574" y="319.46" width="170" height="1.8" fill="url(#zl)"/><rect x="336" y="319.46" width="170" height="1.8" fill="url(#zd)"/><path d="M0.000 -1.000 L0.198 -0.198 L1.000 0.000 L0.198 0.198 L0.000 1.000 L-0.198 0.198 L-1.000 0.000 L-0.198 -0.198Z" fill="#b8893a" transform="translate(540 320.36) scale(13)"/><path d="M0.000 -1.000 L0.198 -0.198 L1.000 0.000 L0.198 0.198 L0.000 1.000 L-0.198 0.198 L-1.000 0.000 L-0.198 -0.198Z" fill="#b8893a" fill-opacity=".78" transform="translate(516 320.36) scale(4)"/><path d="M0.000 -1.000 L0.198 -0.198 L1.000 0.000 L0.198 0.198 L0.000 1.000 L-0.198 0.198 L-1.000 0.000 L-0.198 -0.198Z" fill="#b8893a" fill-opacity=".78" transform="translate(564 320.36) scale(4)"/></g>
+          <text class="r1" x="190.5" y="466.4" font-family="GV" font-size="120" fill="#1f4832" mask="url(#m1)">Merry Christmas</text>
+          <text class="amp" x="505.5" y="586.4" font-family="GV" font-size="92" fill="#b8893a">&amp;</text>
+          <text class="r2" x="107" y="710.4" font-family="GV" font-size="120" fill="#1f4832" mask="url(#m2)">Happy New Year!</text>
+          <g class="ukras u2"><rect x="574" y="787.46" width="170" height="1.8" fill="url(#zl)"/><rect x="336" y="787.46" width="170" height="1.8" fill="url(#zd)"/><path d="M0.000 -1.000 L0.198 -0.198 L1.000 0.000 L0.198 0.198 L0.000 1.000 L-0.198 0.198 L-1.000 0.000 L-0.198 -0.198Z" fill="#b8893a" transform="translate(540 788.36) scale(13)"/><path d="M0.000 -1.000 L0.198 -0.198 L1.000 0.000 L0.198 0.198 L0.000 1.000 L-0.198 0.198 L-1.000 0.000 L-0.198 -0.198Z" fill="#b8893a" fill-opacity=".78" transform="translate(516 788.36) scale(4)"/><path d="M0.000 -1.000 L0.198 -0.198 L1.000 0.000 L0.198 0.198 L0.000 1.000 L-0.198 0.198 L-1.000 0.000 L-0.198 -0.198Z" fill="#b8893a" fill-opacity=".78" transform="translate(564 788.36) scale(4)"/></g>
+        </svg>
+      </div>
+      <div class="sloj dzep">
+        <div class="s lev"></div><div class="s des"></div><div class="s dno"></div><div class="zrno papir"></div>
+        <svg class="ivice" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 L47.2 47.2 M100 0 L52.8 47.2" stroke="#5e0a0f" stroke-opacity=".45" stroke-width="1.4" vector-effect="non-scaling-stroke" fill="none"/>
+          <path d="M0 100 L50 44 L100 100" stroke="#4a070b" stroke-opacity=".55" stroke-width="2.2" vector-effect="non-scaling-stroke" fill="none"/>
+          <path d="M0 100 L50 44 L100 100" stroke="#e3c070" stroke-opacity=".75" stroke-width=".9" vector-effect="non-scaling-stroke" fill="none" transform="translate(0 .35)"/>
+        </svg>
+      </div>
+      <div class="sloj senka-preklopa">
+        <svg class="ivice" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 L50 56 L100 0" stroke="#3a0407" stroke-opacity=".35" stroke-width="5" vector-effect="non-scaling-stroke" fill="none" transform="translate(0 .8)"/>
+        </svg>
+      </div>
+      <div id="preklop" class="sloj">
+        <div class="lice spolja">
+          <div class="sloj papir"></div>
+          <svg class="ivice" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 L50 56 L100 0" stroke="#e3c070" stroke-opacity=".85" stroke-width="1.6" vector-effect="non-scaling-stroke" fill="none"/>
+          </svg>
+        </div>
+        <div class="lice unutra postava"></div>
+      </div>
+      <div id="pecat" class="pecat" aria-hidden="true"><div class="x-omot"><div class="x"></div></div></div>
+    </div>
+    <p id="hint"><span class="t-dodir">Tap to open</span><span class="t-klik">Click to open</span></p>
+  </div>
+</main>
+<div id="pozornica"></div>
+<button id="ponovo" type="button" aria-label="Open the card again">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4.5v4.8h4.8"/></svg>Open again
+</button>
+<script>
+const SVETLA = [{"x":60.2,"y":55.3,"t":"z"},{"x":8.4,"y":71.3,"t":"l"},{"x":91.6,"y":71.4,"t":"l"},{"x":14.54,"y":60.62,"t":"b"},{"x":57.69,"y":67.14,"t":"b"},{"x":27.04,"y":61.82,"t":"b"},{"x":15.56,"y":57.76,"t":"b"},{"x":89.44,"y":57.4,"t":"b"},{"x":60.74,"y":66.61,"t":"b"},{"x":89.72,"y":61.61,"t":"b"},{"x":59.91,"y":58.13,"t":"b"},{"x":64.91,"y":63.12,"t":"b"},{"x":93.43,"y":61.51,"t":"b"},{"x":12.59,"y":65.57,"t":"b"},{"x":14.26,"y":55.89,"t":"b"},{"x":60.09,"y":60.52,"t":"b"},{"x":98.8,"y":57.71,"t":"b"},{"x":21.39,"y":58.49,"t":"b"},{"x":3.98,"y":68.12,"t":"b"},{"x":62.41,"y":63.49,"t":"b"},{"x":98.89,"y":59.48,"t":"b"},{"x":23.24,"y":60.47,"t":"b"},{"x":53.61,"y":68.07,"t":"b"},{"x":36.57,"y":66.98,"t":"b"},{"x":86.85,"y":63.12,"t":"b"},{"x":33.24,"y":59.84,"t":"b"},{"x":57.22,"y":63.8,"t":"b"},{"x":81.76,"y":68.49,"t":"b"},{"x":18.61,"y":64.79,"t":"b"},{"x":55.83,"y":66.41,"t":"b"},{"x":6.85,"y":64.38,"t":"b"},{"x":30.56,"y":58.59,"t":"b"},{"x":10.09,"y":60.52,"t":"b"},{"x":29.07,"y":60.99,"t":"b"},{"x":32.96,"y":58.59,"t":"b"},{"x":82.13,"y":65.31,"t":"b"},{"x":93.98,"y":58.39,"t":"b"},{"x":59.26,"y":69.74,"t":"b"},{"x":60.65,"y":79.43,"t":"b"},{"x":16.2,"y":80.62,"t":"b"},{"x":93.98,"y":80.52,"t":"b"},{"x":91.48,"y":80.16,"t":"b"},{"x":7.22,"y":80.62,"t":"b"},{"x":56.39,"y":89.01,"t":"b"},{"x":25.0,"y":81.3,"t":"b"},{"x":12.69,"y":80.83,"t":"b"},{"x":96.3,"y":80.16,"t":"b"},{"x":22.78,"y":82.66,"t":"b"},{"x":23.15,"y":87.4,"t":"b"},{"x":78.52,"y":78.07,"t":"b"},{"x":32.22,"y":77.66,"t":"b"},{"x":8.24,"y":74.69,"t":"b"},{"x":76.57,"y":79.64,"t":"b"},{"x":60.19,"y":63.39,"t":"b"},{"x":64.91,"y":76.3,"t":"b"},{"x":82.04,"y":79.06,"t":"b"},{"x":35.93,"y":80.0,"t":"b"},{"x":80.56,"y":76.56,"t":"b"},{"x":88.7,"y":82.5,"t":"b"},{"x":65.19,"y":70.26,"t":"b"},{"x":54.35,"y":73.96,"t":"b"},{"x":84.26,"y":77.14,"t":"b"},{"x":60.65,"y":65.1,"t":"b"},{"x":55.56,"y":79.32,"t":"b"},{"x":58.43,"y":68.39,"t":"b"},{"x":18.52,"y":80.26,"t":"b"},{"x":30.74,"y":79.06,"t":"b"},{"x":63.06,"y":71.77,"t":"b"},{"x":88.61,"y":88.33,"t":"b"},{"x":59.91,"y":72.19,"t":"b"},{"x":62.04,"y":61.82,"t":"b"},{"x":27.87,"y":77.71,"t":"b"},{"x":7.87,"y":69.74,"t":"b"},{"x":23.98,"y":79.84,"t":"b"},{"x":64.54,"y":74.74,"t":"b"},{"x":58.8,"y":61.98,"t":"b"},{"x":57.31,"y":70.52,"t":"b"},{"x":87.41,"y":79.43,"t":"b"},{"x":93.52,"y":85.99,"t":"b"},{"x":62.78,"y":68.02,"t":"b"},{"x":69.63,"y":79.22,"t":"b"},{"x":7.96,"y":75.83,"t":"b"},{"x":71.39,"y":78.07,"t":"b"},{"x":28.43,"y":79.17,"t":"b"},{"x":61.39,"y":69.38,"t":"b"},{"x":24.91,"y":85.73,"t":"b"},{"x":66.85,"y":78.07,"t":"b"},{"x":98.33,"y":80.47,"t":"b"},{"x":33.52,"y":89.79,"t":"b"},{"x":58.52,"y":81.09,"t":"b"},{"x":67.13,"y":75.26,"t":"b"},{"x":79.44,"y":87.55,"t":"b"},{"x":35.65,"y":88.49,"t":"b"},{"x":17.96,"y":70.78,"t":"b"},{"x":27.13,"y":87.81,"t":"b"},{"x":36.11,"y":83.96,"t":"b"},{"x":7.69,"y":88.59,"t":"b"},{"x":88.89,"y":84.11,"t":"b"},{"x":9.26,"y":87.24,"t":"b"},{"x":68.8,"y":88.12,"t":"b"},{"x":59.63,"y":73.96,"t":"b"},{"x":30.19,"y":76.67,"t":"b"},{"x":91.85,"y":84.17,"t":"b"},{"x":91.11,"y":55.05,"t":"b"},{"x":53.98,"y":76.15,"t":"b"},{"x":57.59,"y":79.53,"t":"b"},{"x":85.56,"y":78.18,"t":"b"}];
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const P = new URLSearchParams(location.search);
+  const kov = $("#koverat"), karta = $("#karta"), preklop = $("#preklop"), pecat = $("#pecat"),
+        hint = $("#hint"), pozor = $("#pozornica"), ponovo = $("#ponovo"), senka = $(".senka-preklopa");
+  const cekaj = (ms) => new Promise((r) => setTimeout(r, ms));
+  let otvoreno = false;
+
+  // treperenje svetala na ilustraciji
+  const sj = karta.querySelector(".sjaji");
+  for (const p of SVETLA) {
+    const e = document.createElement("i");
+    const v = p.t === "z" ? 10 : p.t === "l" ? 7 : 1.7 + Math.random() * 1.7;
+    e.style.cssText = `left:${p.x}%;top:${p.y}%;width:${v}cqw;animation-duration:${p.t === "b" ? (1.3 + Math.random() * 2.3).toFixed(2) : 3.4}s;animation-delay:${(-Math.random() * 4).toFixed(2)}s`;
+    if (p.t !== "b") e.className = "veliko";
+    sj.appendChild(e);
+  }
+  // topla svetla u pozadini
+  const bok = $(".bokeh");
+  for (let i = 0; i < 8; i++) {
+    const e = document.createElement("i"), d = 90 + Math.random() * 220;
+    e.style.cssText = `width:${d}px;height:${d}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;translate:-50% -50%;animation-delay:${-Math.random() * 16}s;opacity:${0.4 + Math.random() * 0.5}`;
+    bok.appendChild(e);
+  }
+
+  // sneg
+  const cv = $("#sneg"), cx = cv.getContext("2d");
+  let W = 0, H = 0, fl = [], t0 = performance.now();
+  const nova = (bilo) => ({ x: Math.random() * W, y: bilo ? Math.random() * H : -8, r: 0.6 + Math.random() * 2.5,
+    v: 0.25 + Math.random() * 0.85, f: Math.random() * 6.283, a: 0.35 + Math.random() * 0.55 });
+  function velicina() {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(170, (W * H) / 8500));
+    while (fl.length < n) fl.push(nova(true));
+    fl.length = n;
+  }
+  function sneg(t) {
+    const dt = Math.min(50, t - t0); t0 = t;
+    cx.clearRect(0, 0, W, H);
+    for (const p of fl) {
+      p.y += p.v * dt * 0.06 * (1 + p.r * 0.25); p.f += dt * 0.0012; p.x += Math.sin(p.f) * 0.35;
+      if (p.y > H + 8) Object.assign(p, nova(false));
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fillStyle = `rgba(255,255,255,${p.a})`; cx.fill();
+    }
+    requestAnimationFrame(sneg);
+  }
+  velicina(); requestAnimationFrame(sneg);
+
+  // položaj otvorene čestitke: što veća, cela na ekranu, iznad dugmeta
+  function cilj() {
+    const vw = innerWidth, vh = innerHeight;
+    const h = Math.min(vh * 0.86, vw * 0.94 * 16 / 9), w = h * 9 / 16;
+    return { x: (vw - w) / 2, y: (vh - h) / 2 - Math.min(18, vh * 0.02), w, h };
+  }
+  function postavi() {
+    const c = cilj();
+    Object.assign(karta.style, { left: c.x + "px", top: c.y + "px", width: c.w + "px", height: c.h + "px" });
+    return c;
+  }
+  addEventListener("resize", () => { velicina(); if (karta.classList.contains("napolju")) postavi(); });
+
+  function iskre() {
+    for (let i = 0; i < 18; i++) {
+      const e = document.createElement("div"); e.className = "iskra";
+      e.style.left = "50%"; e.style.top = "56%";
+      kov.appendChild(e);
+      const ug = Math.random() * 6.283, d = 40 + Math.random() * 90;
+      e.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+                 { transform: `translate(calc(-50% + ${Math.cos(ug) * d}px), calc(-50% + ${Math.sin(ug) * d}px)) scale(.3)`, opacity: 0 }],
+                { duration: 700 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" }).finished.then(() => e.remove());
+    }
+  }
+
+  function pisi() {
+    karta.classList.add("pise");
+    // sigurnost: posle ispisa skini maske (ako neki pregledač ne animira masku, tekst svakako ostaje vidljiv)
+    setTimeout(() => karta.querySelectorAll("text[mask]").forEach((t) => t.removeAttribute("mask")), 3500);
+    setTimeout(() => ponovo.classList.add("vidljiv"), 4300);
+  }
+
+  function odmah() {
+    otvoreno = true;
+    kov.style.display = "none"; hint.style.display = "none";
+    pozor.appendChild(karta);
+    karta.classList.add("napolju", "bez-anim", "pise");
+    karta.querySelectorAll("text[mask]").forEach((t) => t.removeAttribute("mask"));
+    postavi();
+    requestAnimationFrame(() => requestAnimationFrame(() => karta.classList.remove("bez-anim")));
+    ponovo.classList.add("vidljiv");
+  }
+
+  async function otvori() {
+    if (otvoreno) return; otvoreno = true;
+    await document.fonts.ready;
+    const m = getComputedStyle(kov).transform;
+    kov.classList.add("otvara"); $("main").style.cursor = "default";
+    kov.animate([{ transform: m === "none" ? "none" : m }, { transform: "none" }], { duration: 350, easing: "ease-out", fill: "forwards" });
+    hint.animate([{ opacity: getComputedStyle(hint).opacity }, { opacity: 0 }], { duration: 300, fill: "forwards" });
+    iskre();
+    pecat.style.animation = "none";
+    pecat.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1.12)", opacity: 1, offset: 0.3 },
+                   { transform: "scale(.35) rotate(28deg)", opacity: 0 }], { duration: 520, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" });
+    senka.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 250, fill: "forwards" });
+    await cekaj(260);
+    const a = preklop.animate([{ transform: "rotateX(0deg)" }, { transform: "rotateX(180deg)" }],
+                              { duration: 850, easing: "cubic-bezier(.55,.05,.3,1)", fill: "forwards" });
+    setTimeout(() => (preklop.style.zIndex = 0), 430);
+    await a.finished;
+    const CH = karta.offsetHeight;
+    const b = karta.animate([{ transform: "translateY(0)" }, { transform: `translateY(${-0.75 * CH}px)` }],
+                            { duration: 950, easing: "cubic-bezier(.25,.8,.25,1)", fill: "forwards" });
+    kov.animate([{ transform: "none" }, { transform: "translateY(20%)" }], { duration: 950, easing: "cubic-bezier(.3,.6,.3,1)", fill: "forwards" });
+    await b.finished;
+    // čestitka izlazi iz koverta i raste preko ekrana (FLIP)
+    const r = karta.getBoundingClientRect();
+    b.cancel();
+    pozor.appendChild(karta);
+    karta.classList.add("napolju");
+    karta.style.transformOrigin = "0 0";
+    const c = postavi();
+    const f = karta.animate([{ transform: `translate(${r.left - c.x}px, ${r.top - c.y}px) scale(${r.width / c.w})` }, { transform: "none" }],
+                            { duration: 1150, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
+    kov.animate([{ transform: "translateY(20%) rotate(0deg)", opacity: 1 }, { transform: "translateY(calc(20% + 45svh)) rotate(-5deg)", opacity: 0 }],
+                { duration: 950, easing: "cubic-bezier(.5,0,.8,.4)", fill: "forwards" });
+    hint.style.visibility = "hidden";
+    await cekaj(850);
+    pisi();
+  }
+
+  $("main").addEventListener("click", otvori);
+  kov.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); otvori(); } });
+  ponovo.addEventListener("click", () => { location.href = location.pathname; });
+  if (P.has("otvoreno")) odmah();
+  else if (P.has("auto")) setTimeout(otvori, +P.get("auto") || 400);
+})();
+</script>
+</body>
+</html>
